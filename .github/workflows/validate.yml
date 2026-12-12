@@ -1,0 +1,24 @@
+name: Validate Minecraft 26.4 packs
+
+on:
+  push:
+    branches: [main, "update/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate datapack and resource pack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validate JSON, commands, references, and pack formats
+        run: python tools/validate_pack.py
