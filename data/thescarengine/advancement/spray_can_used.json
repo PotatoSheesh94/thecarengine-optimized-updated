@@ -10,7 +10,7 @@
           }
         },
         "entity": {
-          "condition": "minecraft:entity_properties",
+          "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
             "nbt": "{Tags:[\"datapack.thescarengine.car.parts.dye_interaction\"]}"
