@@ -76,7 +76,7 @@ for path in sorted((ROOT / "data").rglob("*.json")):
     rewards = obj.get("rewards")
     if isinstance(rewards, dict) and isinstance(rewards.get("function"), str):
         namespace, _, name = rewards["function"].partition(":")
-        if f"{namespace}/function/{name}.mcfunction" not in function_files:
+        if f"{namespace}/function/{name}" not in function_files:
             fail(f"{path.relative_to(ROOT)}: unresolved reward function {rewards['function']}")
     if path.parts[-3:-1] == ("tags", "function") and isinstance(obj.get("values"), list):
         for value in obj["values"]:
