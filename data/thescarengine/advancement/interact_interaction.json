@@ -3,30 +3,33 @@
     "interact": {
       "trigger": "minecraft:player_interacted_with_entity",
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "minecraft:interaction",
-              "nbt": "{Tags:[\"datapack.thescarengine.car.parts.ride_interaction\"]}"
-            }
-          },
-          {
-            "condition": "minecraft:inverted",
-            "term": {
+        "entity": {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "vehicle": {
-                  "passenger": {
-                    "type": "minecraft:player"
+                "type": "minecraft:interaction",
+                "nbt": "{Tags:[\"datapack.thescarengine.car.parts.ride_interaction\"]}"
+              }
+            },
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "vehicle": {
+                    "passenger": {
+                      "type": "minecraft:player"
+                    }
                   }
                 }
               }
             }
-          }
-        ]
+          ]
+        }
       }
     }
   },
