@@ -123,5 +123,3 @@ if errors:
     sys.exit(1)
 
 print(f"Validated {len(json_files)} JSON files, {len(function_files)} functions, and both 26.4 pack manifests.")
-        if '"text"' in line and ("tellraw " in line or "title " in line):
-            fail(f"{path.relative_to(ROOT)}:{number}: legacy JSON text component syntax")
