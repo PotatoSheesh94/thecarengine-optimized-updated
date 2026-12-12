@@ -18,7 +18,7 @@ The datapack and resource pack are packaged separately because Java Edition uses
 1. Download this repository or its source archive.
 2. Place the repository folder, or a ZIP containing `pack.mcmeta` and `data/` at its root, in your world's `datapacks` folder.
 3. Run `/reload`, then check `/datapack list`.
-4. Use the datapack's documented enable and vehicle commands in-game.
+4. Use the datapack's documented enable and vehicle commands in-game. The optional shortcut book can be generated with `/function tce:book`. 
 
 ## Install the resource pack
 
