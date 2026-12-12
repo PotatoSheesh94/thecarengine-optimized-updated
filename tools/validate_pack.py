@@ -83,7 +83,7 @@ for path in sorted((ROOT / "data").rglob("*.json")):
             if not isinstance(value, str) or value.startswith("#"):
                 continue
             namespace, _, name = value.partition(":")
-            if f"{namespace}/function/{name}.mcfunction" not in function_files:
+            if f"{namespace}/function/{name}" not in function_files:
                 fail(f"{path.relative_to(ROOT)}: unresolved function tag value {value}")
 
 def model_exists(identifier: str) -> bool:
