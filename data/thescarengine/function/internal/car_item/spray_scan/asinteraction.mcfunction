@@ -2,7 +2,7 @@
 
 
 #check if there's vehicel
-execute unless predicate {type:"minecraft:entity_properties",entity:"this",predicate:{vehicle:{minecraft:entity_type:"minecraft:item_display"}}} run return run tellraw @a "\u00a74thescarengine > item > spay_can > fatal error > no vehicel"
+execute unless predicate {type:"minecraft:entity_properties",entity:"this",predicate:{vehicle:{"minecraft:entity_type":"minecraft:item_display"}}} run return run tellraw @a "\u00a74thescarengine > item > spay_can > fatal error > no vehicel"
 #check data
 execute on vehicle unless data entity @s item.components.minecraft:custom_data.dye_part run return run tellraw @a "\u00a74thescarengine > item > spay_can > fatal error > item.components.minecraft:custom_data.dye_part not found on vehicel"
 
