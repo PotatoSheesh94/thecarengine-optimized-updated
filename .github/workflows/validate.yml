@@ -22,3 +22,10 @@ jobs:
           python-version: "3.13"
       - name: Validate JSON, commands, references, and pack formats
         run: python tools/validate_pack.py
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Load the datapack in the official Minecraft 26.4 server
+        run: bash tools/test_server_load.sh
