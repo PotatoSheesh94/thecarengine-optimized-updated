@@ -53,8 +53,8 @@ for path in sorted((ROOT / "data").rglob("*.mcfunction")):
     for number, line in enumerate(text.splitlines(), 1):
         if line.lstrip().startswith("#"):
             continue
-        if re.search(r"\btellraw\s+\S+\s+(?:\[|\{).*['\"]text['\"]\s*:", line):
         if '"text"' in line and ("tellraw " in line or "title " in line):
+            fail(f"{path.relative_to(ROOT)}:{number}: legacy JSON text component syntax")
         if "clickEvent" in line or "hoverEvent" in line:
             fail(f"{path.relative_to(ROOT)}:{number}: use snake_case text component event keys")
         if re.search(r'minecraft:item_name="\{', line) or re.search(r'minecraft:lore=\["\{', line):
