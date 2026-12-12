@@ -10,8 +10,8 @@
               "type": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "minecraft:interaction",
-                "nbt": "{Tags:[\"datapack.thescarengine.car.parts.ride_interaction\"]}"
+                "nbt": "{Tags:[\"datapack.thescarengine.car.parts.ride_interaction\"]}",
+                "minecraft:entity_type": "minecraft:interaction"
               }
             },
             {
@@ -22,7 +22,7 @@
                 "predicate": {
                   "vehicle": {
                     "passenger": {
-                      "type": "minecraft:player"
+                      "minecraft:entity_type": "minecraft:player"
                     }
                   }
                 }
