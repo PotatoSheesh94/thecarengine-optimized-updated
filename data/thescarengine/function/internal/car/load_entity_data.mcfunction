@@ -71,7 +71,7 @@ execute if score @s datapack.temp.thecarengine.car.gear_timer matches 1.. run da
 
 
 #display action bar
-execute on passengers run title @s actionbar [{"nbt":"data.actionbar","storage":"thescarengine:temp","interpret":true},{"color":"green","storage":"thescarengine:temp","nbt":"data.actionbarGEAR"}]
+execute on passengers run title @s actionbar [{nbt:"data.actionbar",storage:"thescarengine:temp",interpret:true},{color:"green",storage:"thescarengine:temp",nbt:"data.actionbarGEAR"}]
 
 
 
