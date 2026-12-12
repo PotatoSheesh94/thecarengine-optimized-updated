@@ -73,6 +73,8 @@ fi
 if grep -Eqi "Couldn't parse|Couldn't load|Failed to load function|Failed to parse|Unknown or incomplete command|Errors in currently selected datapacks" server.log; then
   echo "Minecraft reported datapack load or command compilation errors:"
   grep -Ein "Couldn't parse|Couldn't load|Failed to load function|Failed to parse|Unknown or incomplete command|Errors in currently selected datapacks" server.log
+  echo "Full Minecraft server log tail:"
+  tail -n 300 server.log
   exit 1
 fi
 
