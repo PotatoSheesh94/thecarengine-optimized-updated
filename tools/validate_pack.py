@@ -57,13 +57,15 @@ for path in sorted((ROOT / "data").rglob("*.mcfunction")):
             fail(f"{path.relative_to(ROOT)}:{number}: legacy JSON text component syntax")
         if "clickEvent" in line or "hoverEvent" in line:
             fail(f"{path.relative_to(ROOT)}:{number}: use snake_case text component event keys")
+        if "hover_event" in line and "contents" in line:
+            fail(f"{path.relative_to(ROOT)}:{number}: show_text hover_event uses the text field")
         if re.search(r'minecraft:item_name="\{', line) or re.search(r'minecraft:lore=\["\{', line):
             fail(f"{path.relative_to(ROOT)}:{number}: item text components must use SNBT compounds")
         for match in function_ref.finditer(line):
             is_tag, namespace, name = match.groups()
             if "$(" in name:
                 continue
-            resolved = f"{namespace}/tags/function/{name}.json" if is_tag else f"{namespace}/function/{name}.mcfunction"
+            resolved = f"{namespace}/tags/function/{name}" if is_tag else f"{namespace}/function/{name}"
             if resolved not in (tag_files if is_tag else function_files):
                 fail(f"{path.relative_to(ROOT)}:{number}: unresolved {'function tag' if is_tag else 'function'} {namespace}:{name}")
 
